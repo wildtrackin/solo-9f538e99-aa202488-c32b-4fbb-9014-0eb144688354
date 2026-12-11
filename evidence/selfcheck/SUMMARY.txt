@@ -1,0 +1,9 @@
+wafer sign-off self-check 2026-12-11T02:29:03+00:00
+root=/workspace port=18091 data=/tmp/solo-check.0DRmWU8M
+verify_rc=0
+checks 36/36 all_pass=True
+--- server timing ---
+grid N=32 ready in 235.7 ms
+grid N=64 ready in 2294.6 ms
+both grids ready in 2530.4 ms
+listening on 0.0.0.0:18091

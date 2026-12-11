@@ -1,0 +1,16 @@
+reject verdict: 驳回 REJECT（细判芯差超 δ，原基线保留）
+reject sign value: 0.11504
+active pill after reject: 当前基线：无
+toast after no-baseline orders: 工单请求被驳回：no active signed baseline; submit /api/baseline first
+14 verdict: 已签核 SIGN-OFF（细判 max|ū−4| ≤ δ）
+14 orders badge: 本批存在可签补功工单
+95 verdict: 已签核 SIGN-OFF（细判 max|ū−4| ≤ δ）
+95 orders badge: 本批全部弃片（无可行 β）
+scrap tags in table: 2
+scrap cell texts: 弃片（no_feasible_beta） | 弃片（no_feasible_beta）
+scrap interval 0: 区间 [1.735, 0.000]，cap=0.000
+scrap interval 1: 区间 [2.838, 0.000]，cap=0.000
+record rows: 5
+page errors: none
+
+DOM SMOKE2 PASS

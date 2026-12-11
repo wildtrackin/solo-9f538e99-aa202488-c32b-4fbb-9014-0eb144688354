@@ -1,0 +1,38 @@
+[PASS] health 200 ok  status=200 
+[PASS] sign-off page served  6223 bytes
+[PASS] app.js served  16060 bytes
+[PASS] missing baseline rejected 409  status=409 code=NO_BASELINE
+[PASS] baseline (0.2,14) signed s64≈0.075 (±5e-3)  status=200 accepted=True s64=0.07528087766 dt=0.9ms
+[PASS] baseline call <1.5s  0.001s
+[PASS] heat balance ≤1e-7 (14)  gap=8.62e-14
+[PASS] q has 4 finite values  q=10.333,6.550,8.599,4.686
+[PASS] gold orders 200  status=200
+[PASS] orders call <1.5s  0.001s
+[PASS] order (k=3,e=.35) β≈1.90 (±5e-3)  beta=1.899186119 worst=0.35
+[PASS] order (k=1,e=.42) β≈2.59 (±5e-3)  beta=2.58599384 worst=0.42
+[PASS] verified band holds at β*  worst3=0.35000 worst1=0.42000
+[PASS] baseline (0.1,9.5) rejected  accepted=False s64=0.1150352871
+[PASS] rejection keeps original active baseline  active_id=BL-000001-1796956140 vs BL-000001-1796956140
+[PASS] baseline (0.2,9.5) signed s64≈0.115 (±0.03)  s64=0.1150352871
+[PASS] baseline (0.2,9.5) tight ±5e-3  s64=0.1150352871
+[PASS] orders under (0.2,9.5) all scrapped  all_scrapped=True k3:scrapped,k1:scrapped
+[PASS] /api/acceptance all_pass  all_pass=True tight=True
+[PASS] acceptance tight 5e-3  
+[PASS] validate baseline delta=0 ->400  status=400
+[PASS] validate baseline delta<0 ->400  status=400
+[PASS] validate baseline M=0 ->400  status=400
+[PASS] validate baseline M>200 ->400  status=400
+[PASS] validate baseline delta string ->400  status=400
+[PASS] validate orders empty ->400  status=400
+[PASS] validate orders 9 tickets ->400  status=400
+[PASS] validate orders k=4 ->400  status=400
+[PASS] validate orders tau=0 ->400  status=400
+[PASS] validate orders tau>2 ->400  status=400
+[PASS] validate orders e=0 ->400  status=400
+[PASS] validate orders k non-integer ->400  status=400
+[PASS] malformed JSON ->400  status=400
+[PASS] active remains (0.2,9.5) after invalid calls  active={'id': 'BL-000004-1796956140', 'delta': 0.2, 'M': 9.5, 'signed_value_64': 0.1150352871, 'signed_value_32': 0.114137496, 'q64': [9.5, 7.086487035, 9.144814757, 4.383859222], 'q32': [9.5, 7.07886404, 9.130313166, 4.392138566]}
+[PASS] records log readable and non-empty  count=5
+[PASS] server RSS < 64 MiB  VmRSS=3680 kB
+
+==== 36/36 checks passed ; all_pass=True ====

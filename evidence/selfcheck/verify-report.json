@@ -1,0 +1,188 @@
+{
+  "base": "http://127.0.0.1:18091",
+  "passed": 36,
+  "total": 36,
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "health 200 ok",
+      "pass": true,
+      "detail": "status=200 "
+    },
+    {
+      "name": "sign-off page served",
+      "pass": true,
+      "detail": "6223 bytes"
+    },
+    {
+      "name": "app.js served",
+      "pass": true,
+      "detail": "16060 bytes"
+    },
+    {
+      "name": "missing baseline rejected 409",
+      "pass": true,
+      "detail": "status=409 code=NO_BASELINE"
+    },
+    {
+      "name": "baseline (0.2,14) signed s64≈0.075 (±5e-3)",
+      "pass": true,
+      "detail": "status=200 accepted=True s64=0.07528087766 dt=0.9ms"
+    },
+    {
+      "name": "baseline call <1.5s",
+      "pass": true,
+      "detail": "0.001s"
+    },
+    {
+      "name": "heat balance ≤1e-7 (14)",
+      "pass": true,
+      "detail": "gap=8.62e-14"
+    },
+    {
+      "name": "q has 4 finite values",
+      "pass": true,
+      "detail": "q=10.333,6.550,8.599,4.686"
+    },
+    {
+      "name": "gold orders 200",
+      "pass": true,
+      "detail": "status=200"
+    },
+    {
+      "name": "orders call <1.5s",
+      "pass": true,
+      "detail": "0.001s"
+    },
+    {
+      "name": "order (k=3,e=.35) β≈1.90 (±5e-3)",
+      "pass": true,
+      "detail": "beta=1.899186119 worst=0.35"
+    },
+    {
+      "name": "order (k=1,e=.42) β≈2.59 (±5e-3)",
+      "pass": true,
+      "detail": "beta=2.58599384 worst=0.42"
+    },
+    {
+      "name": "verified band holds at β*",
+      "pass": true,
+      "detail": "worst3=0.35000 worst1=0.42000"
+    },
+    {
+      "name": "baseline (0.1,9.5) rejected",
+      "pass": true,
+      "detail": "accepted=False s64=0.1150352871"
+    },
+    {
+      "name": "rejection keeps original active baseline",
+      "pass": true,
+      "detail": "active_id=BL-000001-1796956140 vs BL-000001-1796956140"
+    },
+    {
+      "name": "baseline (0.2,9.5) signed s64≈0.115 (±0.03)",
+      "pass": true,
+      "detail": "s64=0.1150352871"
+    },
+    {
+      "name": "baseline (0.2,9.5) tight ±5e-3",
+      "pass": true,
+      "detail": "s64=0.1150352871"
+    },
+    {
+      "name": "orders under (0.2,9.5) all scrapped",
+      "pass": true,
+      "detail": "all_scrapped=True k3:scrapped,k1:scrapped"
+    },
+    {
+      "name": "/api/acceptance all_pass",
+      "pass": true,
+      "detail": "all_pass=True tight=True"
+    },
+    {
+      "name": "acceptance tight 5e-3",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "validate baseline delta=0 ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "validate baseline delta<0 ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "validate baseline M=0 ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "validate baseline M>200 ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "validate baseline delta string ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "validate orders empty ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "validate orders 9 tickets ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "validate orders k=4 ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "validate orders tau=0 ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "validate orders tau>2 ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "validate orders e=0 ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "validate orders k non-integer ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "malformed JSON ->400",
+      "pass": true,
+      "detail": "status=400"
+    },
+    {
+      "name": "active remains (0.2,9.5) after invalid calls",
+      "pass": true,
+      "detail": "active={'id': 'BL-000004-1796956140', 'delta': 0.2, 'M': 9.5, 'signed_value_64': 0.1150352871, 'signed_value_32': 0.114137496, 'q64': [9.5, 7.086487035, 9.144814757, 4.383859222], 'q32': [9.5, 7.07886404, 9.130313166, 4.392138566]}"
+    },
+    {
+      "name": "records log readable and non-empty",
+      "pass": true,
+      "detail": "count=5"
+    },
+    {
+      "name": "server RSS < 64 MiB",
+      "pass": true,
+      "detail": "VmRSS=3680 kB"
+    }
+  ]
+}

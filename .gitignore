@@ -1,0 +1,6 @@
+/wafer-server
+*.o
+.wafer-data/
+data/
+evidence/check-output/
+*.tmp

@@ -1,0 +1,11 @@
+.git
+.gitignore
+evidence
+check-output
+**/__pycache__
+*.pyc
+*.o
+wafer-server
+.wafer-data
+data
+*.log

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>晶圆热签核页 · 偏侧散热 / 补功与弃片判定</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">W</div>
+    <div>
+      <h1>晶圆热签核页 <span class="sub">Wafer Thermal Sign-off</span></h1>
+      <p class="spec">域 [0,1]² · 四区供 q（左下0 / 右下1 / 左上2 / 右上3）· W=[¼,¾]² 4×4 芯 · k<sub>W</sub>=1，外 k=0.25，热流连续 · Robin 壁 2u / u / 0.5u</p>
+    </div>
+  </div>
+  <div class="status-pills">
+    <span class="pill" id="health-pill" data-testid="health">服务检测中…</span>
+    <span class="pill grid">网格 32</span>
+    <span class="pill grid fine" data-testid="grid-fine">细判 64（权威）</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 金标准验收 -->
+  <section class="card" id="acceptance-card" data-testid="acceptance-card">
+    <div class="card-h">
+      <h2>金标准验收（服务启动后自动复算）</h2>
+      <div class="actions">
+        <button class="btn ghost" id="btn-rerun-acceptance" type="button">重新复算</button>
+      </div>
+    </div>
+    <div class="accept-summary">
+      <div class="verdict-badge" id="accept-all-pass" data-testid="accept-all-pass">…</div>
+      <div class="accept-meta" id="accept-meta">正在调用 /api/acceptance …</div>
+    </div>
+    <div class="table-scroll">
+      <table class="grid-table" id="accept-table" data-testid="accept-table">
+        <thead><tr><th>场景</th><th>输入</th><th>金标准期望</th><th>32 格实算</th><th>64 格实算（细判）</th><th>容差</th><th>判定</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note" id="accept-note"></p>
+  </section>
+
+  <div class="two-col">
+    <!-- 基线签核 -->
+    <section class="card" id="baseline-card" data-testid="baseline-card">
+      <div class="card-h"><h2>① 基线签核：最小积分平方误差 q*</h2></div>
+      <form id="baseline-form" class="form-row">
+        <label>δ（芯差上限）
+          <input type="number" id="bl-delta" name="delta" value="0.2" step="0.01" min="0.0001" required>
+        </label>
+        <label>M（q 上界，0&lt;M≤200）
+          <input type="number" id="bl-M" name="M" value="14" step="0.1" min="0.0001" max="200" required>
+        </label>
+        <button class="btn primary" type="submit" id="baseline-submit" data-testid="baseline-submit">签核求解</button>
+      </form>
+      <div class="quick-row">
+        <button class="btn mini" type="button" data-fill="0.2,14">填入 (0.2, 14)</button>
+        <button class="btn mini" type="button" data-fill="0.1,9.5">填入 (0.1, 9.5)</button>
+        <button class="btn mini" type="button" data-fill="0.2,9.5">填入 (0.2, 9.5)</button>
+      </div>
+      <div id="baseline-result" class="result-area"><p class="muted">尚未求解。提交后在此显示签核值、四区供功 q*、16 芯温差与热收支。</p></div>
+    </section>
+
+    <!-- 工单 -->
+    <section class="card" id="orders-card" data-testid="orders-card">
+      <div class="card-h">
+        <h2>② 增删工单：跳闸补功 β 与弃片判定</h2>
+        <div class="actions"><button class="btn ghost" id="btn-add-order" type="button">＋ 添加工单（≤8）</button></div>
+      </div>
+      <p class="note">自当前已签核稳态出发：k 区 q 置 0，其余区 q+β≤M；在全程 t∈[0,τ] 内要求 16 芯 |ū−4|≤e，求最小 β≥0；无解则弃片。</p>
+      <div class="table-scroll">
+        <table class="order-table" id="order-table">
+          <thead><tr><th>#</th><th>跳闸区 k</th><th>τ (0&lt;τ≤2)</th><th>e (&gt;0)</th><th></th></tr></thead>
+          <tbody id="order-rows"></tbody>
+        </table>
+      </div>
+      <div class="form-row">
+        <button class="btn primary" id="btn-run-orders" type="button" data-testid="orders-submit">评估工单</button>
+        <button class="btn ghost" id="btn-load-gold-orders" type="button">载入金标准两单 (τ=0.8)</button>
+      </div>
+      <div id="orders-result" class="result-area"><p class="muted">尚无评估结果。</p></div>
+    </section>
+  </div>
+
+  <!-- 记录 -->
+  <section class="card" id="records-card" data-testid="records-card">
+    <div class="card-h">
+      <h2>③ 签核记录（持久化，容器重启仍留）</h2>
+      <div class="actions">
+        <span class="pill" id="active-pill">当前基线：无</span>
+        <button class="btn ghost" id="btn-refresh-records" type="button">刷新</button>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table class="grid-table" id="records-table">
+        <thead><tr><th>时间</th><th>类型</th><th>单号</th><th>摘要</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card api-card">
+    <div class="card-h"><h2>JSON API（供自动化签核 / 评测）</h2></div>
+    <pre class="api-pre" id="api-doc">GET  /api/health
+GET  /api/state
+GET  /api/records
+GET|POST /api/acceptance              # 复算题面全部金标准场景
+POST /api/baseline   {"delta":0.2,"M":14}
+POST /api/orders     {"orders":[{"k":3,"tau":0.8,"e":0.35},{"k":1,"tau":0.8,"e":0.42}]}
+                     # 可选 "baseline_id":"BL-..." 或内联 "baseline":{"delta":..,"M":..}
+约束：参数越界 / 缺基线 / 细判超差 → 驳回且保留原态（HTTP 400/409）。
+性能：单次 API 求解 ≪ 1.5 s；常驻内存 ≪ 64 MiB；离散热收支差 ≤ 1e-7。</pre>
+  </section>
+
+  <footer class="footer">
+    热盘水冷偏侧散热不均 · 单区跳闸补功 / 弃片签核 · 原生 C 求解器（无第三方运行时依赖）· Docker Compose 启动
+  </footer>
+</main>
+
+<div id="toast" class="toast"></div>
+<!-- acceptance-bootstrap -->
+<script src="app.js"></script>
+</body>
+</html>

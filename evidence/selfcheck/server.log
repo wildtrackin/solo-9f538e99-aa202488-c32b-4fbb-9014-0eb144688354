@@ -1,0 +1,5 @@
+grid N=32 ready in 235.7 ms
+grid N=64 ready in 2294.6 ms
+both grids ready in 2530.4 ms
+wafer-signoff solver ready (grids 32/64) in 2531 ms; web=/workspace/web data=/tmp/solo-check.0DRmWU8M port=18091
+listening on 0.0.0.0:18091

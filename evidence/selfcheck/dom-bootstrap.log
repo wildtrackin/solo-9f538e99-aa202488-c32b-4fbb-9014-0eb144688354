@@ -1,0 +1,5 @@
+bootstrap present: true bootstrap all_pass: true
+rendered badge: ✔ 金标准全部通过
+pass tags: 7
+errors: none
+BOOTSTRAP DOM PASS

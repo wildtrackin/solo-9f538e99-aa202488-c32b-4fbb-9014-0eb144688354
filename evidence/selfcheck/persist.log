@@ -1,0 +1,4 @@
+[PASS] active baseline restored after restart: {'id': 'BL-000004-1796956140', 'delta': 0.2, 'M': 9.5, 'signed_value_64': 0.1150352871, 'signed_value_32': 0.1150352871, 'q64': [9.5, 7.086487035, 9.144814757, 4.383859222], 'q32': [9.5, 7.07886404, 9.130313166, 4.392138566]}
+[PASS] record log persisted (5 records): ['BL-000001-1796956140', 'OD-000002-1796956140', 'BL-000003-1796956140', 'BL-000004-1796956140']...
+[PASS] active baseline id preserved after restart: BL-000004-1796956140
+[PASS] solver still golden after restart (all_pass=True, tight=True)

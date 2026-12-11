@@ -1,0 +1,22 @@
+health pill: ● 服务在线 · 求解器就绪
+accept badge: ✔ 金标准全部通过
+accept badge class: verdict-badge pass
+accept rows: 7
+accept PASS tags: 7
+body contains 0.07528: true
+body contains 2.58599: false
+accept meta: 复算耗时 0.66 ms（仅场景编排，网格响应已缓存）· 32/64 双格展示，64 细判 · 紧公差 5e-3：通过
+baseline verdict: 已签核 SIGN-OFF（细判 max|ū−4| ≤ δ）
+baseline sign value: 0.07528
+heat cells: 16
+q bars: 4
+order input rows: 2
+orders badge: 本批存在可签补功工单
+order result rows: 2
+order0 conclusion: 签补功 β*=1.8992 64格 worst=0.3500 / e=0.35；β上限=3.667
+order1 conclusion: 签补功 β*=2.5860 64格 worst=0.4200 / e=0.42；β上限=3.667
+record rows: 4
+active pill: 当前基线：BL-000002-1796955978 (δ=0.2, M=14, s64=0.0753)
+page errors: none
+
+DOM SMOKE PASS
